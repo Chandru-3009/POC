@@ -1,0 +1,70 @@
+# Healthcare AI Claims Validation System - POC
+
+## 🎯 Objective
+
+To build an AI-driven system that assists healthcare clients in submitting accurate insurance claims by validating CPT codes, leveraging claim history, and generating recommendations to minimize rejections.
+
+---
+
+## 🔄 High-Level Flow
+
+### Step 1: Patient Selection
+- The client creates or selects an existing patient profile
+- Patient demographic details are captured:
+  - Name
+  - Age
+  - Gender
+  - Insurance ID
+  - Other relevant information
+
+### Step 2: CPT Code Entry & Description Retrieval
+- The client enters a CPT code for the patient
+- This CPT code is passed to an OpenAI model (or medical code knowledge base) to fetch the official and detailed description of the CPT code
+
+### Step 3: AI Validation - Matching Score
+- The official CPT description (from AI) is compared with the input description provided by the client
+- Using semantic similarity (cosine similarity on embeddings), the system generates a matching score:
+
+| Score Level | Status | Description |
+|-------------|--------|-------------|
+| ✅ High | Good Match | Accurate CPT code selection |
+| ⚠️ Medium | Partial Match | Needs review and validation |
+| ❌ Low | Possible Incorrect | Likely wrong CPT code |
+
+### Step 4: Claim History Retrieval & Enrichment
+The system fetches past claim history for the same CPT code, including:
+
+- **Client-provided descriptions**
+- **Rejection reasons** (Claim Adjustment Reason Codes – CARCs)
+- **Corrections made** in previous resubmissions
+
+#### Step 4.1: Storing Rejection Codes
+- Every rejection is logged with its CARC
+
+#### Step 4.2: Validation with CARC
+- The CARCs are used as input features for validation
+- Improves accuracy of AI recommendations
+
+### Step 5: AI-Powered Recommendations
+The matching score (from Step 3) and the claim history (from Step 4) are passed into an AI recommendation engine.
+
+The AI generates actionable recommendations:
+
+- 🔹 **Probability of rejection** (Rejection Risk Score)
+- 🔹 **Missing fields** (e.g., ICD-10 codes, modifiers)
+- 🔹 **Suggested corrections** for CPT codes
+- 🔹 **Confidence levels** for each recommendation
+
+#### Client Summary Output:
+- Current rejection risk assessment
+- Recommended changes to reduce risk
+- Expected improvement after applying changes
+
+---
+
+## 🚀 Key Benefits of the POC
+
+- **Reduced claim rejections** → Faster reimbursement cycle
+- **AI-driven CPT validation** → No reliance on static hardcoded lists
+- **Learning from history** → System gets smarter over time
+- **Actionable recommendations** → Helps client resubmit claims accurately
